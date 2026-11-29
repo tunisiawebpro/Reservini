@@ -5,6 +5,7 @@ import cookieParser from 'cookie-parser';
 import rateLimit from 'express-rate-limit';
 import { PrismaClient } from '@prisma/client';
 import dotenv from 'dotenv';
+import { pathToFileURL } from 'node:url';
 
 // Import routes
 import authRouter from './routes/auth.js';
@@ -98,8 +99,10 @@ app.use((err, req, res, next) => {
 
 export default app;
 
-// Vercel invokes the exported app as a serverless function.
-if (!process.env.VERCEL) {
+const isDirectExecution = process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href;
+
+if (isDirectExecution) {
   app.listen(PORT, () => {
     console.log(`🚀 Reservini API running on http://localhost:${PORT}`);
     console.log(`🔗 Frontend allowed: ${process.env.FRONTEND_URL}`);

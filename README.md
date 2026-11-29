@@ -10,7 +10,7 @@ The card-only studio starts at five cards and the API enforces the same minimum.
 
 ## Deploy the API with Vercel
 
-The Vercel project serves the static site from `frontend/` and the Express API from `api/v1/[...path].js`. Vercel builds Prisma Client with `npm run vercel-build`; no Cloudflare Tunnel or local backend process is needed in production.
+The Vercel project serves the static site from `frontend/` and the Express API from `api/index.js`. Vercel rewrites `/api/v1/*` requests to that function and builds Prisma Client with `npm run vercel-build`; no Cloudflare Tunnel or local backend process is needed in production.
 
 In the Vercel project settings, add these environment variables for Production (and Preview/Development if needed):
 
@@ -20,3 +20,5 @@ In the Vercel project settings, add these environment variables for Production (
 - `RESEND_API_KEY`: optional; needed to send verification and password-reset emails.
 
 Do not put database credentials or application secrets in frontend files or commit them. After configuring the variables, redeploy and check `/api/v1/health`. Keep database schema changes explicit; the Vercel build only generates Prisma Client and does not run `db push`.
+
+Supabase Free projects may pause after a week of low activity. A paid Supabase plan is needed if the database must not pause due to inactivity.
