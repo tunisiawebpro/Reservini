@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "echo 'Publishing static frontend'",
+  "buildCommand": "npm run vercel-build",
   "outputDirectory": "frontend"
 }

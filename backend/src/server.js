@@ -96,11 +96,15 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Internal Server Error' });
 });
 
-// 8. Start Server
-app.listen(PORT, () => {
-  console.log(`🚀 Reservini API running on http://localhost:${PORT}`);
-  console.log(`🔗 Frontend allowed: ${process.env.FRONTEND_URL}`);
-});
+export default app;
+
+// Vercel invokes the exported app as a serverless function.
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`🚀 Reservini API running on http://localhost:${PORT}`);
+    console.log(`🔗 Frontend allowed: ${process.env.FRONTEND_URL}`);
+  });
+}
 
 // Graceful shutdown
 process.on('SIGINT', async () => {

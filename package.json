@@ -1,1 +1,11 @@
-{}
+{
+  "name": "reservini-project",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend"
+  ],
+  "scripts": {
+    "vercel-build": "npm run db:generate --workspace=reservini-backend"
+  }
+}
