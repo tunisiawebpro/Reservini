@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TDVKBWF4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Finaliser la commande · Reservini</title>
@@ -494,7 +500,7 @@
           
           return `
             <div class="summary-row" style="font-size: 0.85rem;">
-              <span>${item.quantity}× ${escapeHtml(custom.restaurantName || item.product.name)}</span>
+              <span>${escapeHtml(item.quantity)}× ${escapeHtml(custom.restaurantName || item.product.name)}</span>
               <span>${escapeHtml(total.toFixed(2))} DT</span>
             </div>
           `;
